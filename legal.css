@@ -1,0 +1,86 @@
+/* Axiom Legal Center – shared design for all legal pages */
+:root {
+  --bg: #ffffff; --bg-soft: #f6f7f9; --text: #0f1115; --text-2: #4b5260; --muted: #8a919e;
+  --border: rgba(15, 23, 42, 0.09); --accent: #4f46e5; --link: #2563eb; --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0b0d12; --bg-soft: #12151c; --text: #f3f5f8; --text-2: #b4bbc8; --muted: #7c8494; --border: rgba(255, 255, 255, 0.09); --link: #7cb3ff; --shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 16px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Header */
+.lg-top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 4vw, 40px); background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+.lg-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--text); font-weight: 650; font-size: 16px; letter-spacing: -0.01em; }
+.lg-brand:hover { text-decoration: none; }
+.lg-brand svg { flex: none; }
+.lg-brand span { color: var(--muted); font-weight: 500; }
+.lg-back { padding: 8px 14px; border-radius: 999px; background: var(--bg-soft); color: var(--text); font-size: 14px; font-weight: 600; border: 1px solid var(--border); }
+.lg-back:hover { text-decoration: none; filter: brightness(0.97); }
+
+/* Layout */
+.lg-wrap { display: grid; grid-template-columns: 240px minmax(0, 760px); gap: clamp(24px, 5vw, 64px); max-width: 1120px; margin: 0 auto; padding: 40px clamp(16px, 4vw, 40px) 80px; }
+.lg-nav { position: sticky; top: 84px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.lg-nav .lg-nav-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; margin: 0 0 8px 12px; }
+.lg-nav a { padding: 8px 12px; border-radius: 10px; color: var(--text-2); font-size: 14.5px; }
+.lg-nav a:hover { background: var(--bg-soft); color: var(--text); text-decoration: none; }
+.lg-nav a.on { background: var(--bg-soft); color: var(--text); font-weight: 650; }
+
+/* Content */
+main h1 { font-size: clamp(30px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 10px; font-weight: 700; }
+.lg-meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+.lg-lead { font-size: 18px; color: var(--text-2); margin: 0 0 30px; }
+main h2 { font-size: 22px; letter-spacing: -0.015em; margin: 44px 0 10px; padding-top: 8px; scroll-margin-top: 90px; }
+main h3 { font-size: 17px; margin: 26px 0 6px; }
+main p, main li { color: var(--text-2); }
+main strong { color: var(--text); }
+main ul, main ol { padding-left: 22px; }
+main li { margin: 6px 0; }
+.lg-toc { border: 1px solid var(--border); border-radius: 16px; padding: 16px 20px; background: var(--bg-soft); margin: 0 0 10px; }
+.lg-toc b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+.lg-toc ol { margin: 0; columns: 2; column-gap: 28px; }
+.lg-toc li { margin: 3px 0; font-size: 14.5px; break-inside: avoid; }
+.lg-box { border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; background: var(--bg-soft); margin: 18px 0; }
+.lg-box.note { border-color: rgba(79, 70, 229, 0.25); background: rgba(79, 70, 229, 0.05); }
+.lg-box.warn { border-color: rgba(217, 119, 6, 0.3); background: rgba(217, 119, 6, 0.06); }
+mark { background: #fde68a; color: #111; padding: 0 4px; border-radius: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 14px 0; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+td { color: var(--text-2); }
+.lg-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.lg-card { display: block; border: 1px solid var(--border); border-radius: 18px; padding: 20px; background: var(--bg); box-shadow: var(--shadow); color: var(--text); transition: transform 0.15s ease; }
+.lg-card:hover { transform: translateY(-2px); text-decoration: none; }
+.lg-card b { display: block; font-size: 16.5px; margin: 8px 0 4px; }
+.lg-card small { color: var(--text-2); font-size: 14px; line-height: 1.5; display: block; }
+.lg-card .ic { font-size: 22px; }
+.lg-foot { max-width: 1120px; margin: 0 auto; padding: 24px clamp(16px, 4vw, 40px) 40px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.lg-foot a { color: var(--muted); }
+
+/* Forms (cancellation) */
+.lg-form label { display: block; font-size: 14px; font-weight: 650; margin: 16px 0 6px; color: var(--text); }
+.lg-form input, .lg-form select { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.lg-form .row { display: flex; gap: 18px; flex-wrap: wrap; font-size: 15px; }
+.lg-form .row label { display: inline-flex; gap: 8px; align-items: center; font-weight: 500; margin: 6px 0; }
+.lg-form .row input { width: auto; }
+.lg-btn { margin-top: 24px; width: 100%; padding: 14px; border-radius: 999px; border: 0; background: var(--text); color: var(--bg); font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.lg-btn:disabled { opacity: 0.6; cursor: default; }
+.lg-err { color: #dc2626; margin-top: 12px; display: none; }
+.lg-ok { display: none; }
+
+@media (max-width: 860px) {
+  .lg-wrap { grid-template-columns: 1fr; padding-top: 24px; }
+  .lg-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .lg-nav .lg-nav-title { display: none; }
+  .lg-nav a { border: 1px solid var(--border); font-size: 13.5px; padding: 6px 11px; }
+  .lg-toc ol { columns: 1; }
+  .lg-cards { grid-template-columns: 1fr; }
+}
+@media print {
+  .lg-top, .lg-nav, .lg-foot { display: none; }
+  .lg-wrap { display: block; padding: 0; }
+}
